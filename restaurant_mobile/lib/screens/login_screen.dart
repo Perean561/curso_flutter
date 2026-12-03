@@ -70,16 +70,19 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: colors.primaryContainer,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(
-                          Icons.restaurant_menu_rounded,
-                          size: 42,
-                          color: colors.onPrimaryContainer,
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(20),
+                        child: SizedBox(
+                          width: 76,
+                          height: 76,
+                          child: Transform.scale(
+                            scale: 1.5,
+                            child: Image.asset(
+                              'assets/icon/app_icon.png',
+                              fit: BoxFit.cover,
+                              cacheWidth: 160,
+                            ),
+                          ),
                         ),
                       ),
                       const SizedBox(height: 16),

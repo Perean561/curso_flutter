@@ -76,11 +76,25 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.restaurant_menu_rounded, size: 22),
-            SizedBox(width: 10),
-            Text('BistroPOS'),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(50),
+              child: SizedBox(
+                width: 30,
+                height: 30,
+                child: Transform.scale(
+                  scale: 1.5,
+                  child: Image.asset(
+                    'assets/icon/app_icon.png',
+                    fit: BoxFit.cover,
+                    cacheWidth: 160,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            const Text('BistroPOS'),
           ],
         ),
         actions: [
@@ -88,7 +102,7 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(
               themeProvider.isDark
                   ? Icons.light_mode_rounded
-                  : Icons.dark_mode_rounded,
+                  : Icons.dark_mode_outlined,
             ),
             tooltip: themeProvider.isDark ? 'Modo Claro' : 'Modo Oscuro',
             onPressed: () => themeProvider.toggleTheme(),
