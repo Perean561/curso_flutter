@@ -80,7 +80,9 @@ class TablesScreen extends StatelessWidget {
                 );
                 try {
                   if (existing == null) {
-                    await context.read<RestaurantProvider>().addTable(token, model);
+                    await context
+                        .read<RestaurantProvider>()
+                        .addTable(token, model);
                   } else {
                     await context
                         .read<RestaurantProvider>()
@@ -114,42 +116,48 @@ class TablesScreen extends StatelessWidget {
       if (!context.mounted) return;
       showModalBottomSheet(
         context: context,
+        isScrollControlled: true,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
-        builder: (_) => Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Mesa #${detail.tableNumber}',
-                    style: Theme.of(context)
-                        .textTheme
-                        .headlineSmall
-                        ?.copyWith(fontWeight: FontWeight.bold),
-                  ),
-                  _StatusBadge(available: detail.available),
-                ],
-              ),
-              const SizedBox(height: 16),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.place_outlined),
-                title: const Text('Ubicación en salón'),
-                subtitle: Text(detail.location),
-              ),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.groups_outlined),
-                title: const Text('Capacidad máxima'),
-                subtitle: Text('${detail.capacity} personas'),
-              ),
-            ],
+        builder: (ctx) => SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        'Mesa #${detail.tableNumber}',
+                        style: Theme.of(ctx)
+                            .textTheme
+                            .headlineSmall
+                            ?.copyWith(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    _StatusBadge(available: detail.available),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.place_outlined),
+                  title: const Text('Ubicación en salón'),
+                  subtitle: Text(detail.location),
+                ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.groups_outlined),
+                  title: const Text('Capacidad máxima'),
+                  subtitle: Text('${detail.capacity} personas'),
+                ),
+              ],
+            ),
           ),
         ),
       );
